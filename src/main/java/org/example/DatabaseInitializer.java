@@ -1,31 +1,53 @@
-package org.example.dao;
+
+package org.example;
+
+import org.example.dao.DatabaseConnection;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 
 public class DatabaseInitializer {
-    public static void initialize() {
-        String createUsersTable = "CREATE TABLE IF NOT EXISTS users (" +
-                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                "username TEXT UNIQUE NOT NULL, " +
-                "password TEXT NOT NULL, " +
-                "role TEXT NOT NULL, " +
-                "status TEXT DEFAULT 'PENDING')";
 
-        String createTenantsTable = "CREATE TABLE IF NOT EXISTS tenants (" +
-                "student_id TEXT PRIMARY KEY, " +
-                "name TEXT NOT NULL, " +
-                "room_number TEXT NOT NULL, " +
-                "utility_balance REAL DEFAULT 0.00)";
+    public static void initializeDatabase() throws SQLException {
+
+        String createUsers = """
+                CREATE TABLE IF NOT EXISTS users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT NOT NULL UNIQUE,
+                    password TEXT NOT NULL,
+                    roles TEXT NOT NULL,
+                    status TEXT NOT NULL
+                )
+                """;
 
         try (Connection conn = DatabaseConnection.getConnection();
              Statement stmt = conn.createStatement()) {
-            stmt.execute(createUsersTable);
-            stmt.execute(createTenantsTable);
-            System.out.println("Database initialized successfully.");
-        } catch (SQLException e) {
-            System.err.println("Database initialization failed: " + e.getMessage());
+
+            stmt.execute(createUsers);
+        }
+
+        createDefaultAdmin();
+    }
+
+    private static void createDefaultAdmin() throws SQLException {
+
+        String sql = """
+                INSERT OR IGNORE INTO users
+                (username, password, roles, status)
+                VALUES (?, ?, ?, ?)
+                """;
+
+        try (Connection conn = DatabaseConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setString(1, "admin");
+            ps.setString(2, "admin123");
+            ps.setString(3, "ADMIN");
+            ps.setString(4, "APPROVED");
+
+            ps.executeUpdate();
         }
     }
 }

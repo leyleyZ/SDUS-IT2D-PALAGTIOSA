@@ -1,10 +1,12 @@
+
 package org.example.model;
 
 public class User {
-    private final int id;
-    private final String username;
-    private final String role;
-    private final String status;
+
+    private int id;
+    private String username;
+    private String role;
+    private String status;
 
     public User(int id, String username, String role, String status) {
         this.id = id;
@@ -13,8 +15,19 @@ public class User {
         this.status = status;
     }
 
-    public int getId() { return id; }
-    public String getUsername() { return username; }
-    public String getRole() { return role; }
-    public String getStatus() { return status; }
+    public int getId() {
+        return id;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public String getStatus() {
+        return status;
+    }
 }

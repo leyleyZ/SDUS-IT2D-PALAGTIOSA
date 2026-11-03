@@ -1,23 +1,33 @@
+
 package org.example;
 
-import org.example.dao.DatabaseInitializer;
-import org.example.dao.UserDao;
 import org.example.ui.Authentication;
 
-import java.util.Scanner;
-
 public class Main {
+
     public static void main(String[] args) {
-        // 1. Initialize Database[cite: 11]
-        DatabaseInitializer.initialize();
 
-        // 2. Instantiate Shared Utilities & Delegate Execution[cite: 11]
-        Scanner scanner = new Scanner(System.in);
-        UserDao userDao = new UserDao();
+        System.out.println("==========================================");
+        System.out.println(" STUDENT DORMITORY AND UTILITY BILLING");
+        System.out.println("==========================================");
 
-        // 3. Start Authentication
-        Authentication.start(scanner, userDao);
+        try {
 
-        scanner.close();
+            // Initialize Database
+            DatabaseInitializer.initializeDatabase();
+
+            System.out.println("Database initialized successfully!");
+
+            // Start Authentication
+            Authentication authentication = new Authentication();
+            authentication.start();
+
+        } catch (Exception e) {
+
+            System.out.println("Application startup failed!");
+            System.out.println("Error: " + e.getMessage());
+
+            e.printStackTrace();
+        }
     }
 }
